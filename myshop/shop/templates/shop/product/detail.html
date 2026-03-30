@@ -1,0 +1,90 @@
+{% extends "shop/base.html" %}
+
+{% block title %}
+    {% if product %}
+        {{ product.name }} — купить
+    {% else %}
+        Товар
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="product-page">
+
+    <nav class="breadcrumbs">
+        <a href="{% url 'shop:product_list' %}">Главная</a>
+        {% if product and product.category %}
+            <span>/</span>
+            <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a>
+        {% endif %}
+        {% if product %}
+            <span>/</span>
+            <span class="current">{{ product.name }}</span>
+        {% endif %}
+    </nav>
+
+    {% if product %}
+    <div class="product-view">
+        <div class="product-gallery">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-main-image">
+            {% else %}
+                <div class="product-image-placeholder product-image-lg">
+                    {{ product.name|truncatechars:24 }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="product-info">
+            <h1 class="product-title">{{ product.name }}</h1>
+
+            <div class="product-meta">
+                <span class="sku">Артикул: {{ product.id }}</span>
+                <span class="dot">•</span>
+                <span class="status {% if product.available %}ok{% else %}no{% endif %}">
+                    {% if product.available %}В наличии{% else %}Нет в наличии{% endif %}
+                </span>
+            </div>
+
+            <div class="product-price">{{ product.price }} ₽</div>
+
+            <div class="product-actions">
+                <form method="post" action="{% url 'cart:cart_add' product.id %}">
+                    {% csrf_token %}
+                    {{ cart_product_form.quantity }}
+                    <input type="hidden" name="update" value="False">
+                    <button type="submit" class="buy-btn" {% if not product.available %}disabled{% endif %}>
+                        <i class="bi bi-bag"></i> Добавить в корзину
+                    </button>
+                </form>
+            </div>
+
+            {% if product.description %}
+            <div class="product-description">
+                <h3>Описание</h3>
+                <p>{{ product.description }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    {% else %}
+        <p class="no-products">Товар не найден.</p>
+    {% endif %}
+
+    <section class="related">
+        <h2 class="section-title">Похожие товары</h2>
+        <div class="product-grid">
+            <div class="product-card muted">
+                <div class="product-image-placeholder">Скоро тут будут предложения</div>
+                <h3>Пока пусто</h3>
+                <div class="product-bottom">
+                    <span class="price">—</span>
+                    <a href="{% url 'shop:catalog' %}" class="buy-btn">Каталог</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</section>
+{% endblock %}

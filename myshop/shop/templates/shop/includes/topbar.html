@@ -1,0 +1,96 @@
+<div class="service-bar">
+    <div class="service-left">
+        <a href="tel:+78001234567">📞 8 (800) 123-45-67</a>
+        <a href="mailto:support@shop.ru">✉️ support@shop.ru</a>
+    </div>
+    <div class="service-right">
+        <a href="#">📝 Блог</a>
+        <a href="#">🚚 Доставка</a>
+    </div>
+</div>
+
+<!-- MAIN HEADER -->
+<div class="main-header">
+    <div class="header-left">
+        <a href="{% url 'shop:product_list' %}" class="logo">TechShop</a>
+        <button class="catalog-btn">
+            <i class="bi bi-grid"></i>
+            Каталог
+        </button>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="header-search">
+        <form method="get" action="{% url 'shop:catalog' %}">
+            <input type="text" name="q" placeholder="Поиск товаров..." value="{{ query }}">
+            <button type="submit"><i class="bi bi-search"></i></button>
+        </form>
+    </div>
+
+    <!-- RIGHT ICONS -->
+    <div class="header-right">
+        <a href="#" class="header-icon">
+            <i class="bi bi-person"></i>
+            <span class="icon-label">Войти</span>
+        </a>
+        <a href="#" class="header-icon">
+            <i class="bi bi-heart"></i>
+            <span class="icon-label">Избранное</span>
+        </a>
+        <a href="{% url 'cart:cart_detail' %}" class="header-icon">
+            <i class="bi bi-cart"></i>
+            <span class="icon-label">Корзина</span>
+            {% with total_items=cart|length %}
+                {% if total_items > 0 %}
+                    <span class="cart-count">{{ total_items }}</span>
+                {% endif %}
+            {% endwith %}
+        </a>
+    </div>
+</div>
+
+<style>
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    justify-content: flex-end;
+}
+
+.header-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-main);
+    text-decoration: none;
+    position: relative;
+    padding: 5px;
+}
+
+.header-icon i {
+    font-size: 24px;
+    margin-bottom: 2px;
+}
+
+.icon-label {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--red, #dc3545);
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+}
+</style>

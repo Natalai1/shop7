@@ -1,0 +1,57 @@
+{% load static %}
+<nav class="sidenav">
+    <h3 class="sidenav-title">Меню</h3>
+
+    <ul class="sidenav-list">
+        <!-- КНОПКА "ПОПУЛЯРНОЕ" (НА ГЛАВНУЮ) -->
+        <li class="sidenav-item">
+            <a href="{% url 'shop:product_list' %}" class="sidenav-link popular-link">
+                <i class="bi bi-star-fill"></i>
+                <span class="sidenav-name">Популярное</span>
+            </a>
+        </li>
+        
+        <!-- РАЗДЕЛИТЕЛЬ -->
+        <li class="sidenav-divider"></li>
+        
+        <!-- ЗАГОЛОВОК КАТЕГОРИЙ -->
+        <li class="sidenav-category-title">
+            <span>Категории</span>
+        </li>
+        
+        <!-- ВСЕ КАТЕГОРИИ -->
+        {% for category in categories %}
+        <li class="sidenav-item">
+            <a href="{{ category.get_absolute_url }}" class="sidenav-link">
+                {% if category.slug == 'noutbuki' %}
+                    <i class="bi bi-laptop"></i>
+                {% elif category.slug == 'smartphones' %}
+                    <i class="bi bi-phone"></i>
+                {% elif category.slug == 'office' %}
+                    <i class="bi bi-printer"></i>
+                {% elif category.slug == 'electronics' %}
+                    <i class="bi bi-cpu"></i>
+                {% else %}
+                    <i class="bi bi-folder"></i>
+                {% endif %}
+                <span class="sidenav-name">{{ category.name }}</span>
+            </a>
+        </li>
+        {% empty %}
+        <li class="sidenav-item">
+            <span class="sidenav-link">Категории не добавлены</span>
+        </li>
+        {% endfor %}
+        
+        <!-- РАЗДЕЛИТЕЛЬ -->
+        <li class="sidenav-divider"></li>
+        
+        <!-- ССЫЛКА НА ВЕСЬ КАТАЛОГ -->
+        <li class="sidenav-item">
+            <a href="{% url 'shop:catalog' %}" class="sidenav-link all-catalog-link">
+                <i class="bi bi-grid-3x3-gap-fill"></i>
+                <span class="sidenav-name">Весь каталог</span>
+            </a>
+        </li>
+    </ul>
+</nav>
