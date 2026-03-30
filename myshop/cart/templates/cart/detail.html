@@ -1,0 +1,76 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block title %}Корзина покупок{% endblock %}
+
+{% block content %}
+<div class="cart-page">
+    <h1 class="page-title">Корзина покупок</h1>
+
+    {% if cart %}
+    <div class="cart-layout">
+        <div class="cart-items">
+            {% for item in cart %}
+            <div class="cart-item">
+                <div class="cart-item-image">
+                    {% if item.product.image %}
+                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                    {% else %}
+                        <div class="product-image-placeholder">{{ item.product.name|truncatechars:10 }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="cart-item-details">
+                    <a href="{{ item.product.get_absolute_url }}" class="cart-item-title">
+                        {{ item.product.name }}
+                    </a>
+                    <div class="cart-item-meta">
+                        <span>Артикул: {{ item.product.id }}</span>
+                    </div>
+                </div>
+                
+                <div class="cart-item-quantity">
+                    {{ item.quantity }} шт.
+                </div>
+                
+                <div class="cart-item-prices">
+                    <div class="cart-item-unit">{{ item.price }} ₽ × {{ item.quantity }}</div>
+                    <div class="cart-item-total">{{ item.total_price }} ₽</div>
+                </div>
+                
+                <div class="cart-item-remove">
+                    <a href="{% url 'cart:cart_remove' item.product.id %}" class="remove-btn" title="Удалить">
+                        <i class="bi bi-trash"></i> ×
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="cart-summary">
+            <h3>Ваш заказ</h3>
+            
+            <div class="summary-line">
+                <span>Товары ({{ cart|length }} шт.)</span>
+                <span>{{ cart.get_total_price }} ₽</span>
+            </div>
+            
+            <div class="summary-line total">
+                <span>Итого:</span>
+                <span>{{ cart.get_total_price }} ₽</span>
+            </div>
+            
+            <div class="cart-actions">
+                <a href="{% url 'shop:catalog' %}" class="btn-back">Продолжить покупки</a>
+                <a href="{% url 'orders:order_create' %}" class="btn-checkout">Оформить заказ</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="cart-empty">
+        <p>Ваша корзина пуста</p>
+        <a href="{% url 'shop:catalog' %}" class="btn-back">Вернуться в каталог</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
